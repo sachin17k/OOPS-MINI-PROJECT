@@ -1,0 +1,122 @@
+Coding (Java – Eclipse)
+package miniproject;
+
+import java.util.ArrayList;
+import java.util.Scanner;
+
+// Class for storing booking details
+class Booking {
+    private int id;
+    private String customerName;
+    private String vehicleModel;
+    private String serviceDate;
+    private String status;
+
+    public Booking(int id, String customerName, String vehicleModel, String serviceDate) {
+        this.id = id;
+        this.customerName = customerName;
+        this.vehicleModel = vehicleModel;
+        this.serviceDate = serviceDate;
+        this.status = "Pending";
+    }
+
+    public int getId() { return id; }
+    public String getCustomerName() { return customerName; }
+    public String getVehicleModel() { return vehicleModel; }
+    public String getServiceDate() { return serviceDate; }
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
+
+    public void displayBooking() {
+        System.out.println("-------------------------------------");
+        System.out.println("Booking ID   : " + id);
+        System.out.println("Customer Name: " + customerName);
+        System.out.println("Vehicle Model: " + vehicleModel);
+        System.out.println("Service Date : " + serviceDate);
+        System.out.println("Status       : " + status);
+    }
+}
+
+public class VehicleServiceBookingSystem {
+
+    static ArrayList<Booking> bookings = new ArrayList<>();
+    static Scanner sc = new Scanner(System.in);
+
+    public static void main(String[] args) {
+        int choice;
+        while (true) {
+            System.out.println("\n===== VEHICLE SERVICE BOOKING SYSTEM =====");
+            System.out.println("1. Book a Service");
+            System.out.println("2. View All Bookings");
+            System.out.println("3. Update Booking Status (Admin)");
+            System.out.println("4. Exit");
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+            sc.nextLine();
+
+            switch (choice) {
+                case 1:
+                    bookService();
+                    break;
+                case 2:
+                    viewBookings();
+                    break;
+                case 3:
+                    updateBookingStatus();
+                    break;
+                case 4:
+                    System.out.println("Thank you for using Vehicle Service Booking System!");
+                    System.exit(0);
+                default:
+                    System.out.println("Invalid choice. Try again!");
+            }
+        }
+    }
+
+    static void bookService() {
+        System.out.print("Enter your name: ");
+        String name = sc.nextLine();
+        System.out.print("Enter your vehicle model: ");
+        String model = sc.nextLine();
+        System.out.print("Enter desired service date (dd-mm-yyyy): ");
+        String date = sc.nextLine();
+
+        int id = bookings.size() + 1;
+        Booking b = new Booking(id, name, model, date);
+        bookings.add(b);
+        System.out.println("Service booked successfully with ID: " + id);
+    }
+
+    static void viewBookings() {
+        if (bookings.isEmpty()) {
+            System.out.println("No bookings available.");
+            return;
+        }
+
+        System.out.println("\n===== ALL SERVICE BOOKINGS =====");
+        for (Booking b : bookings) {
+            b.displayBooking();
+        }
+    }
+
+    static void updateBookingStatus() {
+        if (bookings.isEmpty()) {
+            System.out.println("No bookings to update.");
+            return;
+        }
+
+        System.out.print("Enter Booking ID to update: ");
+        int id = sc.nextInt();
+        sc.nextLine();
+        for (Booking b : bookings) {
+            if (b.getId() == id) {
+                System.out.print("Enter new status (Pending/In Progress/Completed): ");
+                String newStatus = sc.nextLine();
+                b.setStatus(newStatus);
+                System.out.println("Status updated successfully!");
+                return;
+            }
+        }
+        System.out.println("Booking not found!");
+    }
+}
